@@ -123,6 +123,15 @@ export async function runAgentLoop(
 		messages: [...context.messages, ...initialMessages],
 	};
 
+	/**
+	 * type AgentEventSink = (event: AgentEvent) => Promise<void> | void;
+	 * type AgentEvent = { type: "xxxx" }；
+	 * emit: AgentEventSink;
+		* async (event) => {stream.push(event);}
+		* 一开始看不懂这个，但是实际上emit是个函数类型，在agentLoop 调用 runAgentLoop 时传入的就是：
+		* async (event)这个函数
+		* 然后emit就是这个函数，调用的时候就是emit(event)
+	 */
 	await emit({ type: "agent_start" });
 	await emit({ type: "turn_start" });
 	for (const message of initialMessages) {
